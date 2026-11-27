@@ -19,6 +19,7 @@ import json
 import os
 import re
 import sys
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -146,21 +147,28 @@ NET_ERRORS = []
 
 
 def try_pdf(url):
-    try:
-        data = fetch(url)
-    except urllib.error.HTTPError as e:
-        log(f"  {e.code} {url}")
-        return None
-    except (urllib.error.URLError, TimeoutError) as e:
-        log(f"  error {getattr(e, 'reason', e)} {url}")
-        NET_ERRORS.append(url)
-        return None
-    # The school site answers missing files with a normal web page, so check the bytes.
-    if not data.startswith(b"%PDF"):
-        log(f"  not a PDF {url}")
-        return None
-    log(f"  found {url}")
-    return data
+    # Missing files get a real 404. A 200 that isn't a PDF is the site's occasional busy/bot-check page,
+    # so wait a while and ask again politely before giving up and reporting it.
+    for wait in (0, 10, 30, 60):
+        if wait:
+            log(f"  got a web page instead of the PDF; trying again in {wait}s")
+            time.sleep(wait)
+        time.sleep(1)  # be gentle with the school's server
+        try:
+            data = fetch(url)
+        except urllib.error.HTTPError as e:
+            log(f"  {e.code} {url}")
+            return None
+        except (urllib.error.URLError, TimeoutError) as e:
+            log(f"  error {getattr(e, 'reason', e)} {url}")
+            NET_ERRORS.append(url)
+            return None
+        if data.startswith(b"%PDF"):
+            log(f"  found {url}")
+            return data
+    log(f"  still not a PDF after waiting: {url}")
+    NET_ERRORS.append(url)
+    return None
 
 
 def find_pdf(day):
@@ -316,8 +324,8 @@ def main():
 
     url, pdf = find_pdf(day)
     if not pdf and NET_ERRORS:
-        log(f"STATUS: error. Could not reach the school website ({len(NET_ERRORS)} failed requests). "
-            "Check this session's network access to www.comoxvalleyschools.ca.")
+        log(f"STATUS: error. Could not download from the school website ({len(NET_ERRORS)} failed requests). "
+            "The site may be busy or blocking the download; the next scheduled run will try again.")
         return 1
     if not pdf:
         log("STATUS: no-pdf. Nothing posted for that day yet (or no school). Leaving the page as is.")
