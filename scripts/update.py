@@ -142,14 +142,18 @@ def fetch(url, limit=None):
         return r.read(limit) if limit else r.read()
 
 
+NET_ERRORS = []
+
+
 def try_pdf(url):
     try:
         data = fetch(url)
     except urllib.error.HTTPError as e:
         log(f"  {e.code} {url}")
         return None
-    except urllib.error.URLError as e:
-        log(f"  error {e.reason} {url}")
+    except (urllib.error.URLError, TimeoutError) as e:
+        log(f"  error {getattr(e, 'reason', e)} {url}")
+        NET_ERRORS.append(url)
         return None
     # The school site answers missing files with a normal web page, so check the bytes.
     if not data.startswith(b"%PDF"):
@@ -311,6 +315,10 @@ def main():
             return 0
 
     url, pdf = find_pdf(day)
+    if not pdf and NET_ERRORS:
+        log(f"STATUS: error. Could not reach the school website ({len(NET_ERRORS)} failed requests). "
+            "Check this session's network access to www.comoxvalleyschools.ca.")
+        return 1
     if not pdf:
         log("STATUS: no-pdf. Nothing posted for that day yet (or no school). Leaving the page as is.")
         return 0
