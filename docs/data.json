@@ -1,0 +1,224 @@
+{
+ "date": "2026-11-26",
+ "date_label": "Thursday, November 26, 2026",
+ "block_order": "DCBA",
+ "schedule": [
+  {
+   "time": "7:00",
+   "ampm": "am",
+   "what": "Jr Boys Basketball",
+   "where": "Gym",
+   "start_minutes": 420
+  },
+  {
+   "time": "Lunch",
+   "ampm": "",
+   "what": "Polsen Moose live",
+   "where": "MPR",
+   "start_minutes": 720
+  },
+  {
+   "time": "Lunch",
+   "ampm": "",
+   "what": "Volleyball",
+   "where": "Gym",
+   "start_minutes": 720
+  },
+  {
+   "time": "Lunch",
+   "ampm": "",
+   "what": "Interact Club",
+   "where": "Room 192",
+   "start_minutes": 720
+  },
+  {
+   "time": "3:15",
+   "ampm": "pm",
+   "what": "Weightlifting",
+   "where": "Weight room",
+   "start_minutes": 915
+  },
+  {
+   "time": "3:15",
+   "ampm": "pm",
+   "what": "Homework Club",
+   "where": "Access",
+   "start_minutes": 915
+  },
+  {
+   "time": "3:20",
+   "ampm": "pm",
+   "what": "Improv",
+   "where": "Room 181",
+   "start_minutes": 920
+  },
+  {
+   "time": "3:20",
+   "ampm": "pm",
+   "what": "Gr 9 Boys Basketball",
+   "where": "Gym",
+   "start_minutes": 920
+  },
+  {
+   "time": "5:00",
+   "ampm": "pm",
+   "what": "Jr A/B Girls Basketball",
+   "where": "Gym",
+   "start_minutes": 1020
+  },
+  {
+   "time": "7:00",
+   "ampm": "pm",
+   "what": "Sr Girls Basketball",
+   "where": "Gym",
+   "start_minutes": 1140
+  }
+ ],
+ "items": [
+  {
+   "category": "heads",
+   "alert": true,
+   "title": "Crochet & Knit Club cancelled this Friday",
+   "body": "Back on next week.",
+   "tags": [],
+   "due": false,
+   "link_text": "",
+   "link_url": ""
+  },
+  {
+   "category": "heads",
+   "alert": false,
+   "title": "Grade 8 girls basketball",
+   "body": "Meeting Friday at lunch in Room 119.",
+   "tags": [
+    "Fri · Lunch",
+    "Rm 119"
+   ],
+   "due": false,
+   "link_text": "",
+   "link_url": ""
+  },
+  {
+   "category": "heads",
+   "alert": false,
+   "title": "Lost and found is overflowing",
+   "body": "Missing something? Check the bins by the cafeteria.",
+   "tags": [],
+   "due": false,
+   "link_text": "",
+   "link_url": ""
+  },
+  {
+   "category": "heads",
+   "alert": false,
+   "title": "District GSA field trip — Friday, Nov 27",
+   "body": "Info and field trip forms from Ms. Keyworth.",
+   "tags": [
+    "Rm 116"
+   ],
+   "due": false,
+   "link_text": "",
+   "link_url": ""
+  },
+  {
+   "category": "g12",
+   "alert": true,
+   "title": "Winterfest is one week away",
+   "body": "Wednesday night at Vanier. Grads and their parents/guardians only (no +1). Bring food to share, leave bags at home, and drop prize donations at the office early. The door is one-way: once you leave, you can’t come back in.",
+   "tags": [],
+   "due": false,
+   "link_text": "",
+   "link_url": ""
+  },
+  {
+   "category": "g12",
+   "alert": false,
+   "title": "Study block forms",
+   "body": "Pick one up at the Counselling office.",
+   "tags": [],
+   "due": false,
+   "link_text": "",
+   "link_url": ""
+  },
+  {
+   "category": "g12",
+   "alert": false,
+   "title": "Beedie Luminaries Scholarship",
+   "body": "Applications open. Streams: SHINE, RISE, SPARK and BUILD.",
+   "tags": [],
+   "due": false,
+   "link_text": "beedieluminaries.ca",
+   "link_url": "https://beedieluminaries.ca/"
+  },
+  {
+   "category": "g11",
+   "alert": false,
+   "title": "U of A Getaway — Camrose, Alberta",
+   "body": "Weekend program May 28–30 for 20 selected students.",
+   "tags": [
+    "Apply by Jan 31"
+   ],
+   "due": true,
+   "link_text": "uab.ca/getaway",
+   "link_url": "https://uab.ca/getaway"
+  },
+  {
+   "category": "money",
+   "alert": false,
+   "title": "BCPVPA scholarship",
+   "body": "Deadline February 15, 2027. Contact scholarship@bcpvpa.bc.ca.",
+   "tags": [
+    "Due Feb 15"
+   ],
+   "due": true,
+   "link_text": "",
+   "link_url": ""
+  },
+  {
+   "category": "school",
+   "alert": true,
+   "title": "EDAS winter donations",
+   "body": "Scarves, wool or part-wool socks, and toques. Drop off at Room 116, the front office or Counselling.",
+   "tags": [
+    "By Mon, Dec 7"
+   ],
+   "due": true,
+   "link_text": "edas.ca",
+   "link_url": "https://edas.ca/"
+  },
+  {
+   "category": "school",
+   "alert": false,
+   "title": "GP General school store",
+   "body": "Open weekdays 11:55 am–12:30 pm near the breezeway.",
+   "tags": [],
+   "due": false,
+   "link_text": "",
+   "link_url": ""
+  }
+ ],
+ "deadlines": [
+  {
+   "when": "Fri, Nov 27",
+   "what": "District GSA field trip"
+  },
+  {
+   "when": "Sat, Nov 28",
+   "what": "Explore UVic"
+  },
+  {
+   "when": "Wed, Dec 2",
+   "what": "Winterfest (grads + parents)"
+  },
+  {
+   "when": "Mon, Dec 7",
+   "what": "EDAS donations due"
+  },
+  {
+   "when": "Jan 31",
+   "what": "U of A Getaway applications"
+  }
+ ],
+ "pdf_url": "https://www.comoxvalleyschools.ca/gp-vanier-secondary/wp-content/uploads/sites/29/2026/11/Announcements-for-November-26.pdf",
+ "generated_at": "2026-11-26T06:00:00+00:00"
+}

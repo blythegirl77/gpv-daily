@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vanier Today</title>
+<meta name="description" content="Today's G.P. Vanier Secondary announcements, made easy to read on your phone.">
+<meta name="theme-color" content="#d4002a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23d4002a'/%3E%3Ctext x='32' y='45' font-family='Arial,sans-serif' font-weight='800' font-size='38' text-anchor='middle' fill='%23fff'%3EV%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--ink:#111;--mute:#5c5c5c;--line:#e3e3e3;--card:#f5f5f3;--red:#d4002a;--tint:#fde8eb;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0e0e0e;--ink:#f2f2f2;--mute:#a9a9a9;--line:#2a2a2a;--card:#181818;--red:#ff4d5e;--tint:#2a1114;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0e0e0e;--ink:#f2f2f2;--mute:#a9a9a9;--line:#2a2a2a;--card:#181818;--red:#ff4d5e;--tint:#2a1114;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration-color:var(--red);text-underline-offset:3px}
+.wrap{max-width:720px;margin:0 auto;padding:0 max(4vw,16px)}
+header{border-top:8px solid var(--red);padding:22px 0 8px}
+.date{font-size:15px;color:var(--mute);margin:0}
+.date b{color:var(--ink);font-weight:700;margin-left:6px;letter-spacing:.06em}
+h1{font-stretch:112%;font-weight:800;font-size:clamp(34px,9vw,52px);line-height:1.05;margin:2px 0 6px;letter-spacing:-.01em}
+.src{font-size:14px;color:var(--mute);margin:0 0 14px}
+.stale{background:var(--tint);color:var(--ink);border-left:4px solid var(--red);border-radius:8px;padding:10px 14px;margin:6px 0 4px;font-size:15px}
+h2{font-stretch:112%;font-weight:800;font-size:22px;line-height:1.15;margin:30px 0 10px}
+.tt{list-style:none;margin:0;padding:0;border-top:3px solid var(--ink)}
+.tt li{display:grid;grid-template-columns:5.6em 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.t{font-stretch:112%;font-weight:800;font-size:22px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.t small{font-size:13px;font-weight:600;color:var(--mute);margin-left:2px}
+.ev b{display:block;font-weight:700}
+.ev span{color:var(--mute);font-size:15px}
+.tt li.now .t{color:var(--red)}
+.empty{color:var(--mute);margin:8px 0}
+.chips{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;gap:8px;overflow-x:auto;padding:12px 0;margin-top:20px;border-bottom:1px solid var(--line);scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;font:600 15px Archivo,sans-serif;min-height:44px;padding:0 16px;border-radius:22px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.chips button:focus-visible,.card:focus-within{outline:3px solid var(--red);outline-offset:2px}
+.card{background:var(--card);border-radius:14px;padding:14px 16px;margin:10px 0}
+.card h3{font-size:17px;line-height:1.3;margin:0 0 4px}
+.card p{margin:0;font-size:16px;overflow-wrap:anywhere}
+.card .meta{margin-top:8px;display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:13px;font-weight:600;padding:3px 10px;border-radius:12px;background:var(--bg);color:var(--mute);white-space:nowrap}
+.tag.due{background:var(--tint);color:var(--red)}
+a.tag{color:var(--ink);text-decoration:none}
+.card.alert{background:var(--tint)}
+.hidden{display:none}
+.dl{list-style:none;margin:0;padding:0}
+.dl li{display:grid;grid-template-columns:6.4em 1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.dl .d{font-weight:800;color:var(--red)}
+footer{color:var(--mute);font-size:14px;padding:28px 0 48px}
+@media (prefers-reduced-motion:no-preference){.card{transition:opacity .2s}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <p class="date" id="date"></p>
+  <h1>Vanier Today</h1>
+  <p class="src">Daily announcements, G.P. Vanier Secondary · <a id="pdf" href="#">Original PDF</a></p>
+  <div class="stale hidden" id="stale"></div>
+</header>
+
+<h2 id="sched-h">Today's schedule</h2>
+<ul class="tt" id="tt"></ul>
+
+<nav class="chips" id="chips" aria-label="Filter announcements"></nav>
+
+<section id="cards"></section>
+
+<section id="dl-wrap">
+<h2>Coming up &amp; deadlines</h2>
+<ul class="dl" id="dl"></ul>
+</section>
+
+<footer>Reformatted automatically from the school's daily announcements PDF. <span id="updated"></span> If anything here looks off, the original PDF is the official version.</footer>
+</div>
+
+<script>
+const DATA = /*DATA*/null/*END*/;
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safeUrl=u=>/^https?:\/\//i.test(u||'')?u:'';
+const d=DATA||{items:[],schedule:[],deadlines:[]};
+
+$('date').innerHTML=esc(d.date_label)+(d.block_order?`<b>${esc(d.block_order)}</b>`:'');
+if(safeUrl(d.pdf_url))$('pdf').href=d.pdf_url;
+
+// Tell students when this isn't today's edition (weekends, holidays, late PDF).
+const pad=n=>String(n).padStart(2,'0');
+const now=new Date();
+const todayIso=`${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}`;
+const isToday=d.date===todayIso;
+if(d.date&&!isToday){
+  const s=$('stale');
+  s.textContent=d.date>todayIso
+    ? `Heads up: these are the announcements for ${d.date_label}.`
+    : `No new announcements posted yet. Showing the most recent ones, from ${d.date_label}.`;
+  s.classList.remove('hidden');
+  $('sched-h').textContent=`Schedule for ${String(d.date_label).replace(/,\s*\d{4}$/,'')}`;
+}
+
+// Schedule, highlighting what's next today.
+const mins=now.getHours()*60+now.getMinutes();
+const sched=d.schedule||[];
+const nextIdx=isToday?sched.findIndex(s=>s.start_minutes>=0&&s.start_minutes>=mins-30):-1;
+$('tt').innerHTML=sched.length?sched.map((s,i)=>
+ `<li class="${i===nextIdx?'now':''}"><span class="t">${esc(s.time)}${s.ampm?`<small>${esc(s.ampm)}</small>`:''}</span><span class="ev"><b>${esc(s.what)}</b><span>${esc(s.where)}</span></span></li>`).join('')
+ :'';
+if(!sched.length)$('tt').outerHTML='<p class="empty">Nothing listed for today.</p>';
+
+const cats={all:'All',heads:'Heads up',g12:'Grade 12',g11:'Grade 11',money:'Scholarships',careers:'Careers',school:'Around school'};
+const items=d.items||[];
+const cardsEl=$('cards');
+cardsEl.innerHTML=items.map(it=>{
+ const tags=(it.tags||[]).map(t=>`<span class="tag ${it.due?'due':''}">${esc(t)}</span>`).join('');
+ const u=safeUrl(it.link_url);
+ const link=u?`<a class="tag" href="${esc(u)}" target="_blank" rel="noopener">${esc(it.link_text||u.replace(/^https?:\/\/(www\.)?/,''))} ↗</a>`:'';
+ return `<article class="card ${it.alert?'alert':''}" data-c="${esc(it.category)}"><h3>${esc(it.title)}</h3><p>${esc(it.body)}</p>${tags||link?`<div class="meta">${tags}${link}</div>`:''}</article>`;
+}).join('');
+
+// Only show filter chips for categories that have something today.
+const used=new Set(items.map(i=>i.category));
+const chips=$('chips');
+const shown=Object.entries(cats).filter(([k])=>k==='all'||used.has(k));
+chips.innerHTML=shown.map(([k,v])=>`<button type="button" data-k="${k}" aria-pressed="${k==='all'}">${esc(v)}</button>`).join('');
+const apply=k=>{
+ chips.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));
+ cardsEl.querySelectorAll('.card').forEach(c=>c.classList.toggle('hidden',k!=='all'&&c.dataset.c!==k));
+ try{localStorage.setItem('vanier-filter',k)}catch(e){}
+};
+chips.addEventListener('click',e=>{const b=e.target.closest('button');if(b)apply(b.dataset.k)});
+let saved='all';try{saved=localStorage.getItem('vanier-filter')||'all'}catch(e){}
+apply(used.has(saved)?saved:'all');
+
+const dl=d.deadlines||[];
+if(dl.length)$('dl').innerHTML=dl.map(x=>`<li><span class="d">${esc(x.when)}</span><span>${esc(x.what)}</span></li>`).join('');
+else $('dl-wrap').classList.add('hidden');
+
+if(d.generated_at){
+  const g=new Date(d.generated_at);
+  if(!isNaN(g))$('updated').textContent=`Last updated ${g.toLocaleString('en-CA',{weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}.`;
+}
+}
+</script>
+</body>
+</html>

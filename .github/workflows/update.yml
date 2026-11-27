@@ -1,0 +1,68 @@
+name: Update announcements
+
+on:
+  schedule:
+    # GitHub schedules are in UTC. Vancouver is UTC-7 in summer (PDT) and UTC-8 in winter (PST),
+    # so each run has two triggers; the script skips the one that lands at the wrong local hour.
+    # 11 pm Sun-Thu Vancouver time = Mon-Fri 06:00 UTC (PDT) or 07:00 UTC (PST).
+    - cron: "0 6 * * 1-5"
+    - cron: "0 7 * * 1-5"
+    # 6:30 am Mon-Fri retry, in case the PDF went up late. Does nothing if already published.
+    - cron: "30 13 * * 1-5"
+    - cron: "30 14 * * 1-5"
+  workflow_dispatch:
+    inputs:
+      date:
+        description: "Date to publish (YYYY-MM-DD). Leave blank for the automatic choice."
+        required: false
+      force:
+        description: "Rebuild even if that date is already published"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-announcements
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - run: pip install -r requirements.txt
+
+      - name: Build page
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          CLAUDE_MODEL: ${{ vars.CLAUDE_MODEL }}
+          EVENT: ${{ github.event_name }}
+          SCHEDULE: ${{ github.event.schedule }}
+          IN_DATE: ${{ inputs.date }}
+          IN_FORCE: ${{ inputs.force }}
+        run: |
+          args=()
+          if [ "$EVENT" = "schedule" ] && [[ "$SCHEDULE" == "0 "* ]]; then args+=(--evening-gate); fi
+          if [ -n "$IN_DATE" ]; then args+=(--date "$IN_DATE"); fi
+          if [ "$IN_FORCE" = "true" ]; then args+=(--force); fi
+          python scripts/update.py "${args[@]}"
+
+      - name: Commit changes
+        run: |
+          if git diff --quiet -- docs; then
+            echo "No changes."
+            exit 0
+          fi
+          git config user.name "vanier-today-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs
+          git commit -m "Announcements for $(python -c 'import json;print(json.load(open("docs/data.json"))["date"])')"
+          git push
