@@ -2,21 +2,27 @@
 
 A one-page, phone-friendly version of G.P. Vanier Secondary's daily announcements PDF, for a QR code students can scan.
 
-- **Page:** `docs/index.html`, published by GitHub Pages at a fixed URL.
-- **Daily update:** `.github/workflows/update.yml` runs at 11 pm Sunday–Thursday (Vancouver time) and publishes the next school day's announcements. A 6:30 am Monday–Friday retry catches PDFs posted late. Each run does nothing if that day is already published, or if no PDF is posted (weekends, holidays), so the page keeps the last edition and tells students which day it is from.
-- **How it works:** `scripts/update.py` finds the PDF (`…/uploads/sites/29/YYYY/MM/Announcements-for-Month-D.pdf`, where the folder can be the month before), sends it to Claude to rewrite as short cards, and fills `template.html`.
+**Live page:** https://blythegirl77.github.io/gpv-daily/ (GitHub Pages, `main` branch, `/docs` folder)
 
-## One-time setup
+## How it updates
 
-1. **API key:** create a key at console.anthropic.com. In this repo: Settings → Secrets and variables → Actions → New repository secret, name `ANTHROPIC_API_KEY`.
-2. **GitHub Pages:** Settings → Pages → Source "Deploy from a branch" → Branch `main`, folder `/docs` → Save. The site appears at `https://blythegirl77.github.io/gpv-daily/`.
-3. **Test run:** Actions → Update announcements → Run workflow. Optionally enter a date such as `2026-11-26` and tick "force".
+A Claude scheduled task runs at about 11 pm Sunday–Thursday (Vancouver time), plus a 6:30 am Monday–Friday
+retry in case a PDF went up late. Each run follows [`ROUTINE.md`](ROUTINE.md):
+
+1. `scripts/update.py fetch` works out the next school day and finds its PDF
+   (`…/uploads/sites/29/YYYY/MM/Announcements-for-Month-D.pdf`; the folder can be the month before).
+   If that day is already published, or no PDF is posted (weekends, holidays), the run stops and the page keeps the
+   last edition, with a notice saying which day it's from.
+2. Claude reads the PDF and writes the day's content as JSON (rules: `PROMPT` and `SCHEMA` in `scripts/update.py`).
+3. `scripts/update.py publish` checks it and fills `template.html` into `docs/index.html`, which is committed to `main`.
 
 ## Changing things
 
-- **Look and layout:** edit `template.html`, then run `python scripts/update.py --render-only` (or wait for the next daily run).
+- **Look and layout:** edit `template.html`, then run `python3 scripts/update.py render`.
 - **How announcements are rewritten or grouped:** edit `PROMPT` in `scripts/update.py`.
-- **Schedule:** the `cron` lines in the workflow (times are UTC; each run has a summer and a winter trigger).
-- **Model:** set a repository variable or env `CLAUDE_MODEL` (default `claude-opus-5-5`). Cost is roughly 10–20¢ per day the page actually updates.
+- **Schedule:** the scheduled tasks in Claude (claude.ai/code → scheduled tasks).
 
-If a run fails, GitHub emails the repo owner and the page simply keeps the previous day's content.
+## Backup: Claude API
+
+`.github/workflows/update.yml` can do the same job with the Claude API (Actions → "Update announcements (API backup)" → Run workflow).
+It is manual only and needs an `ANTHROPIC_API_KEY` repository secret, which is billed separately from a Claude plan.

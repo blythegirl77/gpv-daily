@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Fetch the G.P. Vanier daily announcements PDF and rebuild docs/index.html.
 
-Run by .github/workflows/update.yml. Steps:
+Normally driven by a Claude scheduled task following ROUTINE.md (fetch -> Claude writes draft.json -> publish).
+The optional "api" mode does it all in one go with the Claude API. Steps:
   1. Work out which school day to publish (evening run -> tomorrow, morning run -> today).
   2. Skip if docs/data.json already has that day (makes repeat runs free).
   3. Find the PDF (upload folder can be the target month or the month before).
@@ -19,11 +20,10 @@ import os
 import re
 import sys
 import urllib.error
+import urllib.parse
 import urllib.request
 from pathlib import Path
 from zoneinfo import ZoneInfo
-
-import anthropic
 
 TZ = ZoneInfo("America/Vancouver")
 ROOT = Path(__file__).resolve().parent.parent
@@ -187,7 +187,29 @@ def find_pdf(day):
     return None, None
 
 
+def pdf_links(path):
+    """Hyperlinks hidden behind 'click here' text. Unwraps Outlook safelinks (they embed staff emails)."""
+    try:
+        import pypdf
+    except ImportError:
+        return []
+    out = []
+    for page in pypdf.PdfReader(path).pages:
+        for a in page.get("/Annots") or []:
+            uri = (a.get_object().get("/A") or {}).get("/URI")
+            if not uri or not str(uri).lower().startswith("http"):
+                continue
+            uri = str(uri)
+            if "safelinks.protection.outlook.com" in uri:
+                uri = urllib.parse.parse_qs(urllib.parse.urlparse(uri).query).get("url", [""])[0]
+            if uri and uri not in out:
+                out.append(uri)
+    return out
+
+
 def extract(pdf_bytes, day):
+    import anthropic  # only needed for the optional API mode
+
     client = anthropic.Anthropic()
     content = [
         {
@@ -226,6 +248,9 @@ def clean(data, day, pdf_url):
     if not data.get("items"):
         raise RuntimeError("No announcements were extracted")
     for it in data["items"]:
+        u = it.get("link_url", "")
+        if "safelinks.protection.outlook.com" in u:
+            it["link_url"] = urllib.parse.parse_qs(urllib.parse.urlparse(u).query).get("url", [""])[0]
         if not re.match(r"^https?://", it.get("link_url", ""), re.I):
             it["link_url"] = ""
             it["link_text"] = ""
@@ -248,38 +273,57 @@ def render(data):
 
 
 def main():
-    ap = argparse.ArgumentParser()
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("mode", nargs="?", default="api", choices=["fetch", "publish", "render", "api"],
+                    help="fetch: download the PDF to --out and stop. publish: validate --draft JSON and build "
+                         "the page. render: rebuild index.html from docs/data.json. api: do everything with "
+                         "the Claude API (needs ANTHROPIC_API_KEY).")
     ap.add_argument("--date", help="YYYY-MM-DD to publish instead of the automatic choice")
-    ap.add_argument("--force", action="store_true", help="rebuild even if that date is already published")
-    ap.add_argument("--render-only", action="store_true", help="rebuild index.html from data.json (no download)")
-    ap.add_argument("--evening-gate", action="store_true",
-                    help="only run if it is 11 pm or later in Vancouver (handles daylight saving)")
+    ap.add_argument("--force", action="store_true", help="continue even if that date is already published")
+    ap.add_argument("--out", default="announcements.pdf", help="fetch: where to save the PDF")
+    ap.add_argument("--draft", default="draft.json", help="publish: JSON written by Claude (see SCHEMA)")
     args = ap.parse_args()
 
     now = dt.datetime.now(TZ)
     log(f"Vancouver time: {now:%a %Y-%m-%d %H:%M}")
 
-    if args.render_only:
+    if args.mode == "render":
         render(json.loads(DATA_FILE.read_text(encoding="utf-8")))
         log("Re-rendered docs/index.html")
-        return 0
-
-    if args.evening_gate and now.hour == 22:
-        log("Too early (this is the 10 pm trigger during standard time). Skipping.")
         return 0
 
     day = target_date(now, args.date)
     log(f"Target school day: {day:%A %Y-%m-%d}")
 
+    if args.mode == "publish":
+        draft = json.loads(Path(args.draft).read_text(encoding="utf-8"))
+        meta = json.loads(Path(args.out + ".json").read_text(encoding="utf-8"))
+        day = dt.date.fromisoformat(meta["date"])
+        data = clean(draft, day, meta["url"])
+        render(data)
+        log(f"Published {len(data['items'])} announcements, {len(data['schedule'])} schedule rows for {day}.")
+        return 0
+
     if DATA_FILE.exists() and not args.force:
         current = json.loads(DATA_FILE.read_text(encoding="utf-8"))
         if current.get("date") == day.isoformat():
-            log("Already published. Nothing to do.")
+            log("STATUS: already-published. Nothing to do.")
             return 0
 
     url, pdf = find_pdf(day)
     if not pdf:
-        log("No PDF posted for that day yet (or no school). Leaving the page as is.")
+        log("STATUS: no-pdf. Nothing posted for that day yet (or no school). Leaving the page as is.")
+        return 0
+
+    if args.mode == "fetch":
+        Path(args.out).write_bytes(pdf)
+        Path(args.out + ".json").write_text(json.dumps({"date": day.isoformat(), "url": url}), encoding="utf-8")
+        log(f"STATUS: fetched. Saved {args.out} ({len(pdf)} bytes) for {day}.")
+        links = pdf_links(args.out)
+        if links:
+            log("Links behind 'click here' text in the PDF (use these, not wrapped Outlook links):")
+            for u in links:
+                log(f"  {u}")
         return 0
 
     data = clean(extract(pdf, day), day, url)
