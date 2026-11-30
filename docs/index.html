@@ -64,7 +64,7 @@ footer{color:var(--mute);font-size:14px;padding:28px 0 48px}
 </header>
 
 <h2 id="sched-h">Today's schedule</h2>
-<ul class="tt" id="tt"></ul>
+<div id="tt-wrap"></div>
 
 <nav class="chips" id="chips" aria-label="Filter announcements"></nav>
 
@@ -499,66 +499,85 @@ const DATA = {
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const safeUrl=u=>/^https?:\/\//i.test(u||'')?u:'';
-const d=DATA||{items:[],schedule:[],deadlines:[]};
-
-$('date').innerHTML=esc(d.date_label)+(d.block_order?`<b>${esc(d.block_order)}</b>`:'');
-if(safeUrl(d.pdf_url))$('pdf').href=d.pdf_url;
-
-// Tell students when this isn't today's edition (weekends, holidays, late PDF).
 const pad=n=>String(n).padStart(2,'0');
-const now=new Date();
-const todayIso=`${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}`;
-const isToday=d.date===todayIso;
-if(d.date&&!isToday){
-  const s=$('stale');
-  s.textContent=d.date>todayIso
-    ? `Heads up: these are the announcements for ${d.date_label}.`
-    : `No new announcements posted yet. Showing the most recent ones, from ${d.date_label}.`;
-  s.classList.remove('hidden');
-  $('sched-h').textContent=`Schedule for ${String(d.date_label).replace(/,\s*\d{4}$/,'')}`;
-}
-
-// Schedule, highlighting what's next today.
-const mins=now.getHours()*60+now.getMinutes();
-const sched=d.schedule||[];
-const nextIdx=isToday?sched.findIndex(s=>s.start_minutes>=0&&s.start_minutes>=mins-30):-1;
-$('tt').innerHTML=sched.length?sched.map((s,i)=>
- `<li class="${i===nextIdx?'now':''}"><span class="t">${esc(s.time)}${s.ampm?`<small>${esc(s.ampm)}</small>`:''}</span><span class="ev"><b>${esc(s.what)}</b><span>${esc(s.where)}</span></span></li>`).join('')
- :'';
-if(!sched.length)$('tt').outerHTML='<p class="empty">Nothing listed for today.</p>';
-
 const cats={all:'All',heads:'Heads up',g12:'Grade 12',g11:'Grade 11',money:'Scholarships',careers:'Careers',school:'Around school'};
-const items=d.items||[];
-const cardsEl=$('cards');
-cardsEl.innerHTML=items.map(it=>{
- const tags=(it.tags||[]).map(t=>`<span class="tag ${it.due?'due':''}">${esc(t)}</span>`).join('');
- const u=safeUrl(it.link_url);
- const link=u?`<a class="tag" href="${esc(u)}" target="_blank" rel="noopener">${esc(it.link_text||u.replace(/^https?:\/\/(www\.)?/,''))} ↗</a>`:'';
- return `<article class="card ${it.alert?'alert':''}" data-c="${esc(it.category)}"><h3>${esc(it.title)}</h3><p>${esc(it.body)}</p>${tags||link?`<div class="meta">${tags}${link}</div>`:''}</article>`;
-}).join('');
+const chips=$('chips'), cardsEl=$('cards');
+let current=DATA||{items:[],schedule:[],deadlines:[]};
+let used=new Set();
 
-// Only show filter chips for categories that have something today.
-const used=new Set(items.map(i=>i.category));
-const chips=$('chips');
-const shown=Object.entries(cats).filter(([k])=>k==='all'||used.has(k));
-chips.innerHTML=shown.map(([k,v])=>`<button type="button" data-k="${k}" aria-pressed="${k==='all'}">${esc(v)}</button>`).join('');
 const apply=k=>{
  chips.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));
  cardsEl.querySelectorAll('.card').forEach(c=>c.classList.toggle('hidden',k!=='all'&&c.dataset.c!==k));
  try{localStorage.setItem('vanier-filter',k)}catch(e){}
 };
 chips.addEventListener('click',e=>{const b=e.target.closest('button');if(b)apply(b.dataset.k)});
-let saved='all';try{saved=localStorage.getItem('vanier-filter')||'all'}catch(e){}
-apply(used.has(saved)?saved:'all');
 
-const dl=d.deadlines||[];
-if(dl.length)$('dl').innerHTML=dl.map(x=>`<li><span class="d">${esc(x.when)}</span><span>${esc(x.what)}</span></li>`).join('');
-else $('dl-wrap').classList.add('hidden');
+function render(d){
+ $('date').innerHTML=esc(d.date_label)+(d.block_order?`<b>${esc(d.block_order)}</b>`:'');
+ if(safeUrl(d.pdf_url))$('pdf').href=d.pdf_url;
 
-if(d.generated_at){
-  const g=new Date(d.generated_at);
-  if(!isNaN(g))$('updated').textContent=`Last updated ${g.toLocaleString('en-CA',{weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}.`;
+ // Tell students when this isn't today's edition (weekends, holidays, late PDF).
+ const now=new Date();
+ const todayIso=`${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}`;
+ const isToday=d.date===todayIso;
+ const s=$('stale');
+ s.classList.toggle('hidden',!d.date||isToday);
+ s.textContent=!d.date||isToday?'':d.date>todayIso
+   ? `Heads up: these are the announcements for ${d.date_label}.`
+   : `No new announcements posted yet. Showing the most recent ones, from ${d.date_label}.`;
+ $('sched-h').textContent=!d.date||isToday?"Today's schedule":`Schedule for ${String(d.date_label).replace(/,\s*\d{4}$/,'')}`;
+
+ // Schedule, highlighting what's next today.
+ const mins=now.getHours()*60+now.getMinutes();
+ const sched=d.schedule||[];
+ const nextIdx=isToday?sched.findIndex(x=>x.start_minutes>=0&&x.start_minutes>=mins-30):-1;
+ $('tt-wrap').innerHTML=sched.length?'<ul class="tt">'+sched.map((x,i)=>
+  `<li class="${i===nextIdx?'now':''}"><span class="t">${esc(x.time)}${x.ampm?`<small>${esc(x.ampm)}</small>`:''}</span><span class="ev"><b>${esc(x.what)}</b><span>${esc(x.where)}</span></span></li>`).join('')+'</ul>'
+  :'<p class="empty">Nothing listed for today.</p>';
+
+ const items=d.items||[];
+ cardsEl.innerHTML=items.map(it=>{
+  const tags=(it.tags||[]).map(t=>`<span class="tag ${it.due?'due':''}">${esc(t)}</span>`).join('');
+  const u=safeUrl(it.link_url);
+  const link=u?`<a class="tag" href="${esc(u)}" target="_blank" rel="noopener">${esc(it.link_text||u.replace(/^https?:\/\/(www\.)?/,''))} ↗</a>`:'';
+  return `<article class="card ${it.alert?'alert':''}" data-c="${esc(it.category)}"><h3>${esc(it.title)}</h3><p>${esc(it.body)}</p>${tags||link?`<div class="meta">${tags}${link}</div>`:''}</article>`;
+ }).join('');
+
+ // Only show filter chips for categories that have something today.
+ used=new Set(items.map(i=>i.category));
+ chips.innerHTML=Object.entries(cats).filter(([k])=>k==='all'||used.has(k))
+  .map(([k,v])=>`<button type="button" data-k="${k}" aria-pressed="${k==='all'}">${esc(v)}</button>`).join('');
+ let saved='all';try{saved=localStorage.getItem('vanier-filter')||'all'}catch(e){}
+ apply(used.has(saved)?saved:'all');
+
+ const dl=d.deadlines||[];
+ $('dl').innerHTML=dl.map(x=>`<li><span class="d">${esc(x.when)}</span><span>${esc(x.what)}</span></li>`).join('');
+ $('dl-wrap').classList.toggle('hidden',!dl.length);
+
+ const g=new Date(d.generated_at);
+ $('updated').textContent=d.generated_at&&!isNaN(g)?`Last updated ${g.toLocaleString('en-CA',{weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}.`:'';
 }
+
+render(current);
+
+// Phones and GitHub Pages can hold on to an old copy of this page, so every time the page is opened or
+// brought back on screen, ask the server for the latest data (bypassing caches) and redraw if it changed.
+let checking=false;
+async function refresh(){
+ if(checking)return; checking=true;
+ try{
+  const r=await fetch('data.json?t='+Date.now(),{cache:'no-store'});
+  if(r.ok){
+   const fresh=await r.json();
+   if(fresh&&fresh.generated_at&&fresh.generated_at!==current.generated_at){current=fresh;}
+  }
+ }catch(e){/* offline: keep what we have */}
+ render(current); // also re-checks "today" for a tab left open overnight
+ checking=false;
+}
+refresh();
+addEventListener('pageshow',e=>{if(e.persisted)refresh()});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')refresh()});
 }
 </script>
 </body>
