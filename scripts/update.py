@@ -158,6 +158,8 @@ def try_pdf(url):
             data = fetch(url)
         except urllib.error.HTTPError as e:
             log(f"  {e.code} {url}")
+            if e.code >= 500:  # the server had a problem; that's not the same as "not posted"
+                NET_ERRORS.append(url)
             return None
         except (urllib.error.URLError, TimeoutError) as e:
             log(f"  error {getattr(e, 'reason', e)} {url}")
@@ -171,28 +173,40 @@ def try_pdf(url):
     return None
 
 
-def find_pdf(day):
-    month_name = day.strftime("%B")
-    names = [f"Announcements-for-{month_name}-{day.day}", f"Announcements-for-{month_name}-{day.day:02d}"]
-    folders = []
-    for d in (day, day.replace(day=1) - dt.timedelta(days=1)):  # target month, then previous month
-        f = f"{d.year}/{d.month:02d}/"
-        if f not in folders:
-            folders.append(f)
-    candidates = [UPLOADS + f + n + s + ".pdf" for f in folders for n in dict.fromkeys(names) for s in ("", "-1", "-2")]
-    for url in candidates:
-        data = try_pdf(url)
-        if data:
-            return url, data
+def month_spellings(day):
+    """The school has used both 'November-26' and 'Dec-1' in file names."""
+    full, abbr = day.strftime("%B"), day.strftime("%b")
+    out = [full, abbr]
+    if abbr == "Sep":
+        out.append("Sept")
+    return out
 
-    # Fallback: a link on the school homepage whose name mentions this date.
+
+def find_pdf(day):
+    months = month_spellings(day)
+
+    # 1. The school homepage links the current announcements; use the link whose name matches this date.
     try:
         html = fetch(SITE).decode("utf-8", "replace")
     except Exception as e:  # noqa: BLE001
         log(f"  homepage fetch failed: {e}")
-        return None, None
-    pattern = re.compile(rf'href="([^"]*{month_name}[-_ ]0?{day.day}(?:st|nd|rd|th)?[^"0-9]*\.pdf)"', re.I)
+        html = ""
+    month_re = "|".join(months)
+    pattern = re.compile(
+        rf'href="([^"]*Announcements?[^"]*?(?:{month_re})[-_ ]0?{day.day}(?:st|nd|rd|th)?(?:-\d+)?\.pdf)"', re.I)
     for url in dict.fromkeys(pattern.findall(html)):
+        data = try_pdf(url)
+        if data:
+            return url, data
+
+    # 2. Otherwise guess the upload address (the folder can be the month before the announcement date).
+    names = [f"Announcements-for-{m}-{day.day}" for m in months]
+    folders = []
+    for d in (day, day.replace(day=1) - dt.timedelta(days=1)):
+        f = f"{d.year}/{d.month:02d}/"
+        if f not in folders:
+            folders.append(f)
+    for url in [UPLOADS + f + n + s + ".pdf" for f in folders for n in names for s in ("", "-1")]:
         data = try_pdf(url)
         if data:
             return url, data
