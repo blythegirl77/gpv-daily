@@ -1,82 +1,47 @@
 {
- "date": "2026-12-17",
- "date_label": "Thursday, December 17, 2026",
+ "date": "2026-12-18",
+ "date_label": "Friday, December 18, 2026",
  "block_order": "DCBA",
  "schedule": [
   {
    "time": "7:00",
    "ampm": "am",
-   "what": "Jr Boys Basketball",
+   "what": "Gr 9 Boys Basketball",
    "where": "Gym",
    "start_minutes": 420
   },
   {
    "time": "11:30",
    "ampm": "am",
-   "what": "HPV vaccine drop-in (Gr 11 & 12, until 1 pm)",
+   "what": "HPV vaccine drop-in (Gr 11-12, until 1 pm)",
    "where": "Office (conference room)",
    "start_minutes": 690
   },
   {
    "time": "Lunch",
    "ampm": "",
-   "what": "Bingo",
-   "where": "In-Ed room",
+   "what": "EDAS Knit & Crochet Club",
+   "where": "Room 116",
    "start_minutes": 720
   },
   {
    "time": "Lunch",
    "ampm": "",
-   "what": "Magic the Gathering",
-   "where": "Room 129",
+   "what": "QSA Fun Friday",
+   "where": "Room 121",
    "start_minutes": 720
   },
   {
-   "time": "Lunch",
-   "ampm": "",
-   "what": "Interact Club",
-   "where": "Room 192",
-   "start_minutes": 720
-  },
-  {
-   "time": "3:15",
+   "time": "2:00",
    "ampm": "pm",
-   "what": "Weightlifting",
-   "where": "Weightroom",
-   "start_minutes": 915
-  },
-  {
-   "time": "3:15",
-   "ampm": "pm",
-   "what": "Homework Club",
-   "where": "Room 192",
-   "start_minutes": 915
-  },
-  {
-   "time": "3:20",
-   "ampm": "pm",
-   "what": "Improv",
-   "where": "Room 181",
-   "start_minutes": 920
-  },
-  {
-   "time": "3:20",
-   "ampm": "pm",
-   "what": "Gr 9 Boys Basketball vs Cumberland",
-   "where": "Gym",
-   "start_minutes": 920
-  },
-  {
-   "time": "5:00",
-   "ampm": "pm",
-   "what": "Jr A/B Girls Basketball",
-   "where": "Gym",
-   "start_minutes": 1020
+   "what": "Winter Assembly",
+   "where": "",
+   "start_minutes": 840
   },
   {
    "time": "7:00",
    "ampm": "pm",
-   "what": "Sr Boys Basketball",
+   "what": "Sr Boys Basketball vs Timberline",
    "where": "Gym",
    "start_minutes": 1140
   }
@@ -84,11 +49,11 @@
  "items": [
   {
    "category": "heads",
-   "title": "Holiday Spirit Week: Beach Day",
-   "body": "Spirit Week continues! Today (Thu, Dec 17) is Beach Day. Tomorrow (Fri, Dec 18) is PJ Day.",
+   "title": "Winter Assembly at 2 pm",
+   "body": "Don't miss the Winter Assembly at 2 pm today. Have a wonderful Winter Break! School starts again on January 4th.",
    "alert": true,
    "tags": [
-    "Today"
+    "Fri · 2 pm"
    ],
    "due": false,
    "link_text": "",
@@ -96,12 +61,11 @@
   },
   {
    "category": "heads",
-   "title": "Bingo at lunch",
-   "body": "There will be Bingo in the in-ed room today at lunch!",
+   "title": "Holiday Spirit Week: PJ day",
+   "body": "Spirit Week finishes today, Friday Dec 18, with PJ day.",
    "alert": false,
    "tags": [
-    "Today · Lunch",
-    "In-Ed room"
+    "Fri · PJ day"
    ],
    "due": false,
    "link_text": "",
@@ -109,12 +73,12 @@
   },
   {
    "category": "heads",
-   "title": "HPV vaccine drop-in",
-   "body": "Island Health welcomes Gr 11 and 12 students to drop in Dec 14-18, 11:30-1pm, in the Office (conference room) for HPV vaccine catch-up if you haven't yet had the vaccine.",
+   "title": "Sr Boys Basketball home game tonight",
+   "body": "Sr Boys play at home tonight at 7 pm vs Timberline from Campbell River. Come support your Towhees!",
    "alert": false,
    "tags": [
-    "Dec 14-18",
-    "11:30-1pm"
+    "Fri · 7 pm",
+    "Gym"
    ],
    "due": false,
    "link_text": "",
@@ -122,12 +86,11 @@
   },
   {
    "category": "heads",
-   "title": "Girls rugby first meeting",
-   "body": "First meeting of the 2027 season is Wed, Jan 6 at the start of lunch in the woodshop. Gr 8-12, no experience needed, everyone is welcome!",
+   "title": "Girls Rugby: first meeting of 2027",
+   "body": "First meeting of the 2027 season is Wednesday, Jan 6, at the start of lunch in the woodshop. Grades 8-12; no experience needed and everyone is welcome.",
    "alert": false,
    "tags": [
-    "Wed, Jan 6 · Lunch",
-    "Woodshop"
+    "Wed Jan 6 · Lunch"
    ],
    "due": false,
    "link_text": "",
@@ -136,7 +99,7 @@
   {
    "category": "heads",
    "title": "GP General deals this week",
-   "body": "GP General is open all week at lunch. Deals: chips and any drink $.50 off; popcorn and chocolate bars $1.00 off; popcorn and canned drinks $3.00. Also hair ties, tissues and more!",
+   "body": "GP General is open all week at lunch. Deals: chips and any drink $.50 off; popcorn and chocolate bars $1.00 off; popcorn and canned drinks $3.00. They also have hair ties, tissue packages and more.",
    "alert": false,
    "tags": [
     "Lunch"
@@ -146,46 +109,34 @@
    "link_url": ""
   },
   {
-   "category": "g12",
-   "title": "Healthcare student bursary (Auxiliary Society)",
-   "body": "For Gr 12s going into a healthcare-related field: the Auxiliary Society for Comox Valley Healthcare Student Bursary is open. They give 4 x $5000 bursaries each year to SD71 grads. Pick up an application form at the counselling office; applications must be sent to them directly.",
+   "category": "heads",
+   "title": "HPV vaccine drop-in (last day)",
+   "body": "Island Health is welcoming Grade 11 and 12 students to drop in Dec 14-18, 11:30-1 pm, in the Office (conference room) for HPV vaccine catch-up if you haven't had the vaccine yet.",
    "alert": false,
    "tags": [
-    "Due May 15, 2027"
+    "Today · 11:30-1",
+    "Office"
    ],
-   "due": true,
+   "due": false,
    "link_text": "",
    "link_url": ""
   },
   {
    "category": "g12",
    "title": "Grad Attire program",
-   "body": "All Gr 12 students in Comox Valley Schools can borrow a gown or suit for graduation day. It runs at Comox Valley Dodge, 278 North Island Highway (old Canadian Tire building), on Sat Jan 23, Mar 6 and Apr 17, 10am-3:15pm. Book a fitting appointment online.",
+   "body": "Grade 12s in Comox Valley Schools can borrow a gown or suit for graduation day. Fittings are at Comox Valley Dodge, 278 North Island Highway (old Canadian Tire building), on Sat Jan 23, Mar 6 and Apr 17, 10am-3:15pm. Book a fitting appointment online.",
    "alert": false,
    "tags": [
-    "Sat, Jan 23",
-    "Mar 6 · Apr 17"
+    "Jan 23 · Mar 6 · Apr 17"
    ],
    "due": false,
    "link_text": "Book a fitting",
    "link_url": "https://outlook.office365.com/owa/calendar/Gf06952ccf0dc43cb89e63df7eabb4514@learn71.onmicrosoft.com/bookings/"
   },
   {
-   "category": "g12",
-   "title": "Vanier Bursary Program opens mid-January",
-   "body": "Start preparing now: pick up a \"brag sheet\" for a reference letter at the counselling office (fillable form also online) or start your letter of introduction. There will be a meeting for all Gr 12s to go over the program in late January. Check the Bursary Information page for updates.",
-   "alert": false,
-   "tags": [
-    "Opens mid-Jan"
-   ],
-   "due": false,
-   "link_text": "Bursary info page",
-   "link_url": "https://www.comoxvalleyschools.ca/gp-vanier-secondary/grad-information/bursary-scholarship-information/"
-  },
-  {
    "category": "g11",
    "title": "U of A Getaway",
-   "body": "Gr 11s: explore the University of Alberta Augustana Campus in Camrose, Alberta, May 28-30/27. Includes transportation reimbursement*, accommodations, meals and events. Twenty Gr 11 students from across Canada will be selected.",
+   "body": "Grade 11 students across Canada can apply for a weekend at the University of Alberta Augustana Campus in Camrose, AB, May 28-30, 2027. Twenty students will be selected; includes transportation reimbursement, accommodations and meals.",
    "alert": false,
    "tags": [
     "Apply by Jan 31"
@@ -197,7 +148,7 @@
   {
    "category": "money",
    "title": "Scholarshipscanada.com",
-   "body": "A free scholarship and bursary database. Create an account and you'll be matched to scholarships and bursaries you're eligible for.",
+   "body": "A free scholarship and bursary database. Create an account to be matched with scholarships and bursaries you're eligible for.",
    "alert": false,
    "tags": [],
    "due": false,
@@ -207,7 +158,7 @@
   {
    "category": "money",
    "title": "ScholarTree.ca",
-   "body": "Helps you find all the scholarships you qualify for within minutes: 1. Create an account at ScholarTree.ca 2. Fill out your info to get matched 3. Start applying.",
+   "body": "Create an account, fill out your information and get matched to scholarships you qualify for, then start applying.",
    "alert": false,
    "tags": [],
    "due": false,
@@ -216,8 +167,20 @@
   },
   {
    "category": "money",
+   "title": "Auxiliary Society healthcare bursary",
+   "body": "For Grade 12s going into a healthcare-related field. The Auxiliary Society for Comox Valley Healthcare gives 4 bursaries of $5000 each year to SD71 grads. Pick up an application form at the counselling office, then send it to them directly.",
+   "alert": false,
+   "tags": [
+    "Due May 15"
+   ],
+   "due": true,
+   "link_text": "",
+   "link_url": ""
+  },
+  {
+   "category": "money",
    "title": "Beedie Luminaries Scholarship",
-   "body": "Gr 12 applications are open. Beedie Luminaries combines funding, mentorship, career support and community. Streams: SHINE (Gr 12 entering post-secondary; up to $44,000 for a 4-year degree or $22,000 for a 2-year diploma/certificate), RISE (refugees and immigrants; up to $44,000 full-time or $33,000 part-time), SPARK (single parents; similar to RISE), BUILD (eligible Red Seal construction trades programs).",
+   "body": "Applications are open for Grade 12s. Streams: SHINE (Grade 12s entering post-secondary, up to $44,000 for a four-year degree or $22,000 for a two-year program), RISE (refugees and immigrants, up to $44,000 full-time or $33,000 part-time), SPARK (single parents) and BUILD (Red Seal construction trades).",
    "alert": false,
    "tags": [],
    "due": false,
@@ -231,16 +194,28 @@
    "alert": false,
    "tags": [],
    "due": false,
-   "link_text": "Bursary & scholarship info",
+   "link_text": "Bursary information page",
+   "link_url": "https://www.comoxvalleyschools.ca/gp-vanier-secondary/grad-information/bursary-scholarship-information/"
+  },
+  {
+   "category": "money",
+   "title": "Vanier Bursary Program",
+   "body": "Opens mid January. Pick up a \"brag sheet\" for a reference letter at the counselling office (or use the fillable form online) or start your letter of introduction. A meeting for all Grade 12s is planned for late January.",
+   "alert": false,
+   "tags": [
+    "Opens mid Jan"
+   ],
+   "due": false,
+   "link_text": "Bursary information page",
    "link_url": "https://www.comoxvalleyschools.ca/gp-vanier-secondary/grad-information/bursary-scholarship-information/"
   },
   {
    "category": "money",
    "title": "BCPVPA scholarships",
-   "body": "Up to 20 scholarships of $1,000 each for grads of BC public schools going on to post-secondary (trades, technical, career, college and university all welcome). Judged on achievement in courses and leadership in school and community. Up to 10 are reserved for children of BCPVPA members, up to 8 for other grads, and up to 2 for Indigenous students. Questions: scholarship@bcpvpa.bc.ca",
+   "body": "Up to 20 scholarships of $1,000 for BC public school grads going on to post-secondary, including trades and technical programs. Judged on achievement in courses and leadership in school and community. Questions: scholarship@bcpvpa.bc.ca.",
    "alert": false,
    "tags": [
-    "Due Feb 15, 2027"
+    "Due Feb 15"
    ],
    "due": true,
    "link_text": "bcpvpa.org",
@@ -249,7 +224,7 @@
   {
    "category": "money",
    "title": "Terry Fox Humanitarian Award",
-   "body": "Award worth up to $28,000, paid over four years. The 2026-2027 application period is now open.",
+   "body": "Worth up to $28,000 over four years. The 2026-2027 application period is open.",
    "alert": false,
    "tags": [],
    "due": false,
@@ -259,7 +234,7 @@
   {
    "category": "money",
    "title": "Schulich Leader Scholarships",
-   "body": "Canada's top undergraduate STEM scholarships: 100 awards at 20 partner universities, half worth $120,000 (engineering) and half $100,000 (science and math). Each school can nominate one grad. A nomination application form is on the school website under the grad tab, Bursary and Scholarship info.",
+   "body": "Canada's top undergraduate STEM scholarships: $120,000 for engineering or $100,000 for science and math. Each school nominates one graduating student. A special nomination form is on the school website under the grad tab, Bursary and Scholarship info.",
    "alert": false,
    "tags": [],
    "due": false,
@@ -268,8 +243,8 @@
   },
   {
    "category": "school",
-   "title": "District Musical: URINETOWN",
-   "body": "Tickets are on sale now! They'll go fast, so get yours today.",
+   "title": "Urinetown tickets on sale",
+   "body": "Tickets for the District Musical URINETOWN are on sale now. They will go fast, so get yours today.",
    "alert": false,
    "tags": [],
    "due": false,
@@ -279,10 +254,10 @@
   {
    "category": "school",
    "title": "GP General school store",
-   "body": "Open Monday to Friday, 11:55 to 12:30 pm, in the cafeteria near the breezeway. Drinks, treats, chips and chocolate bars, with more to come.",
+   "body": "Open Monday to Friday, 11:55 to 12:30, in the cafeteria near the breezeway. Drinks, treats, chips and chocolate bars.",
    "alert": false,
    "tags": [
-    "11:55-12:30"
+    "Daily · Lunch"
    ],
    "due": false,
    "link_text": "",
@@ -294,10 +269,10 @@
    "body": "The 2027 contest is open. Make a short video showing how you prepare for success and safety at work.",
    "alert": false,
    "tags": [
-    "Due Apr 1, 2027"
+    "Due Apr 1"
    ],
    "due": true,
-   "link_text": "worksafebc.com",
+   "link_text": "worksafebc.com/studentvideocontest",
    "link_url": "http://www.worksafebc.com/studentvideocontest"
   },
   {
@@ -306,8 +281,7 @@
    "body": "Mon/Thurs at 3:15pm in room 192, and every lunch hour in room 3.",
    "alert": false,
    "tags": [
-    "Mon/Thu 3:15",
-    "Rm 192"
+    "Rm 192 · Rm 3"
    ],
    "due": false,
    "link_text": "",
@@ -331,7 +305,7 @@
    "body": "Be at the bus loop by 4:45pm to catch the north bus (up to Miracle Beach) or the south bus (down to Buckley Bay).",
    "alert": false,
    "tags": [
-    "Mon/Thu 4:45pm"
+    "Mon/Thu · 4:45 pm"
    ],
    "due": false,
    "link_text": "",
@@ -339,8 +313,8 @@
   },
   {
    "category": "school",
-   "title": "Yearbook sales are online",
-   "body": "The Vanier Yearbook is sold online directly from the publisher instead of MyEd. Find the link on the Vanier website. Questions? See Ms. D in Room 120.",
+   "title": "Yearbook sold online",
+   "body": "The Vanier Yearbook is sold online directly from the publisher, not through MyEd. Find the link on the Vanier website. Questions: see Ms. D in Room 120.",
    "alert": false,
    "tags": [
     "Rm 120"
@@ -352,20 +326,20 @@
  ],
  "deadlines": [
   {
-   "when": "Fri, Dec 18",
-   "what": "PJ Day (Spirit Week)"
+   "when": "Mon, Jan 4",
+   "what": "Back from Winter Break"
   },
   {
    "when": "Wed, Jan 6",
-   "what": "Girls rugby first meeting, start of lunch, woodshop"
+   "what": "Girls Rugby first meeting (lunch, woodshop)"
   },
   {
    "when": "Sat, Jan 23",
-   "what": "Grad Attire fitting, 10am-3:15pm"
+   "what": "Grad Attire fitting day"
   },
   {
    "when": "Jan 31",
-   "what": "Apply for U of A Getaway"
+   "what": "U of A Getaway applications due"
   },
   {
    "when": "Feb 15",
@@ -373,7 +347,7 @@
   },
   {
    "when": "Sat, Mar 6",
-   "what": "Grad Attire fitting, 10am-3:15pm"
+   "what": "Grad Attire fitting day"
   },
   {
    "when": "Apr 1",
@@ -381,9 +355,9 @@
   },
   {
    "when": "Sat, Apr 17",
-   "what": "Grad Attire fitting, 10am-3:15pm"
+   "what": "Grad Attire fitting day"
   }
  ],
- "pdf_url": "https://www.comoxvalleyschools.ca/gp-vanier-secondary/wp-content/uploads/sites/29/2026/12/Announcements-for-Dec-17.pdf",
- "generated_at": "2026-12-17T05:06:51+00:00"
+ "pdf_url": "https://www.comoxvalleyschools.ca/gp-vanier-secondary/wp-content/uploads/sites/29/2026/12/Announcements-for-Dec-18.pdf",
+ "generated_at": "2026-12-18T05:06:50+00:00"
 }
